@@ -1,6 +1,15 @@
 from django.conf import settings
 from django.db import models
 
+from django.core.validators import (
+    MinLengthValidator,
+    MaxLengthValidator,
+    MinValueValidator,
+    MaxValueValidator,
+    FileExtensionValidator
+)
+
+from .validators import validar_minimo_palavras, validar_tamanho_arquivo
 
 class Projeto(models.Model):
     class Area(models.TextChoices):
@@ -10,8 +19,8 @@ class Projeto(models.Model):
         EDUCACAO = "EDU", "Educação"
         OUTRAS = "OUT", "Outras"
 
-    titulo = models.CharField("título", max_length=120, unique=True)
-    resumo = models.TextField("resumo")
+    titulo = models.CharField("título", max_length=120, unique=True, validators=[MinLengthValidator(10)])
+    resumo = models.TextField("resumo", validators=[validar_minimo_palavras])
     area = models.CharField("área", max_length=3, choices=Area, default=Area.INFORMATICA)
     orientador = models.CharField("orientador", max_length=100)
     coorientador = models.CharField("coorientador", max_length=100, blank=True)
@@ -24,6 +33,7 @@ class Projeto(models.Model):
         null=True,
         editable=False,
     )
+    banner = models.ImageField("Banner", upload_to='banners/', blank=True, null=True, validators=[validar_tamanho_arquivo, FileExtensionValidator(['jpg', 'jpeg', 'png'])])
 
     class Meta:
         ordering = ["titulo"]
@@ -36,7 +46,7 @@ class Projeto(models.Model):
 
 class Integrante(models.Model):
     nome = models.CharField("nome", max_length=100)
-    matricula = models.CharField("matrícula", max_length=14)
+    matricula = models.CharField("matrícula", max_length=14, validators=[MinLengthValidator(14), MaxLengthValidator(14)])
     projeto = models.ForeignKey(
         Projeto,
         verbose_name="projeto",

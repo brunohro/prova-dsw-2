@@ -27,6 +27,12 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+LOGIN_URL = 'contas:login'
+LOGIN_REDIRECT_URL = 'projetos:index'
+LOGOUT_REDIRECT_URL = 'projetos:index'
 
 # Application definition
 

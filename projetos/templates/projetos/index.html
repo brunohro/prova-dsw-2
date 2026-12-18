@@ -18,15 +18,15 @@
         <a href="#">Título do projeto</a>
     </p>
     -->
+    <a class="link" href="{% url 'projetos:create' %}">Novo Projeto</a>
 
     <div class="grade">
         {% for projeto in projetos %}
             <article class="card">
-                <!--
-                    Banner do projeto: exibir a imagem cadastrada (com o título no alt).
-                    Quando o projeto não tiver banner, manter o bloco abaixo.
-                -->
-                <div class="banner sem-imagem">Projeto sem banner</div>
+                    {% if projeto.banner %}
+                        <img src="{{ projeto.banner.url }}" alt="{{projeto.title}}">
+                    {% endif %}
+                        <div class="banner sem-imagem">Projeto sem banner</div>
 
                 <h3>{{ projeto.titulo }}</h3>
                 <dl>
@@ -37,7 +37,7 @@
                     <dt>Integrantes</dt>
                     <dd>{{ projeto.integrantes.count }}</dd>
                 </dl>
-                <a class="link" href="{% url 'projetos:detalhe' projeto.pk %}">Ver projeto</a>
+                <a class="link" href="{% url 'projetos:detail' projeto.pk %}">Ver projeto</a>
             </article>
         {% empty %}
             <p class="aviso">Nenhum projeto inscrito até o momento.</p>
